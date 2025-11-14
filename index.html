@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multi-Section Demo Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f5f5f7;
+      color: #222;
+    }
+
+    .page-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    section {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px 18px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    section h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 1.2rem;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px 20px;
+    }
+
+    .form-control {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-control label {
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    textarea,
+    select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.15s ease, box-shadow 0.15s ease;
+      background: #f9fafb;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .radio-group,
+    .inline-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.9rem;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #2563eb;
+      color: white;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease,
+        background 0.1s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+      background: #1d4ed8;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* ---------- Section 2: Custom dropdowns ---------- */
+
+    .dropdowns-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px 20px;
+    }
+
+    .dropdown-wrapper label {
+      font-size: 0.9rem;
+      color: #374151;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .custom-dropdown {
+      position: relative;
+      user-select: none;
+    }
+
+    .dropdown-display,
+    .dropdown-input-trigger {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 0.95rem;
+      min-height: 36px;
+    }
+
+    .dropdown-display span.placeholder {
+      color: #9ca3af;
+    }
+
+    .dropdown-arrow {
+      margin-left: 6px;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    .dropdown-options {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: white;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      max-height: 200px;
+      overflow: auto;
+      z-index: 10;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      display: none;
+    }
+
+    .dropdown-options.open {
+      display: block;
+    }
+
+    .dropdown-options ul {
+      list-style: none;
+      margin: 0;
+      padding: 4px 0;
+    }
+
+    .dropdown-options li {
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .dropdown-options li:hover {
+      background: #eff6ff;
+    }
+
+    .dropdown-search-input,
+    .dropdown-search-inline {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .dropdown-search-inline {
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+    }
+
+    .dropdown-search-inline:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+      border-color: #2563eb;
+    }
+
+    /* Dependent dropdowns */
+
+    .dependent-dropdowns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dependent-dropdowns select {
+      width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ---------- Section 3: Multipage ---------- */
+
+    .multi-page-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page-header {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .page-body {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px dashed #d1d5db;
+      background: #f9fafb;
+      font-size: 0.95rem;
+    }
+
+    .page-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .page-indicator {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    /* ---------- Section 4: Cards with identical fields ---------- */
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px 20px;
+    }
+
+    .card {
+      border-radius: 16px;
+      padding: 16px 14px 18px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .card-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-field label {
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    .card-field input {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    .card-field input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+      outline: none;
+    }
+
+    @media (max-width: 600px) {
+      .page-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      button {
+        justify-content: center;
+      }
+    }
+
+.ielts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.ielts-table th,
+.ielts-table td {
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #d1d5db;
+}
+
+.ielts-table thead th {
+  background: #f1f5f9;
+  font-weight: bold;
+}
+
+.ielts-table tr td:first-child {
+  background: #f8fafc;
+  font-weight: bold;
+  text-align: left;
+  width: 160px;
+}
+
+.ielts-radio {
+  width: 16px;
+  height: 16px;
+}
+
+.dynamic-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.dynamic-table th,
+.dynamic-table td {
+  border: 1px solid #d1d5db;
+  padding: 8px 10px;
+}
+
+.dynamic-table input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+}
+
+.remove-btn {
+  background: #ef4444;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: #dc2626;
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <h1>Multi-Section Form Demo</h1>
+
+    <!-- ========== SECTION 1 ========== -->
+    <section id="section1">
+      <h2>Section 1 – Basic Inputs</h2>
+      <div class="form-grid">
+        <div class="form-control">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Enter your name" />
+        </div>
+        <div class="form-control">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="example@mail.com" />
+        </div>
+        <div class="form-control">
+          <label for="age">Age</label>
+          <input id="age" type="number" min="0" placeholder="Your age" />
+        </div>
+        <div class="form-control" style="grid-column: 1 / -1">
+          <label for="about">About yourself</label>
+          <textarea id="about" placeholder="Write something..."></textarea>
+        </div>
+        <div class="form-control">
+          <label for="country">Country</label>
+          <select id="country">
+            <option value="">Select country</option>
+            <option>India</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>Germany</option>
+            <option>Japan</option>
+          </select>
+        </div>
+
+        <div class="form-control">
+          <label>Gender</label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="gender" value="male" /> Male
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="gender" value="female" /> Female
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="gender" value="other" /> Other
+            </label>
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label>Subscribe to newsletter?</label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="newsletter" value="yes" /> Yes
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="newsletter" value="no" /> No
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px">
+        <button id="section1-complete-btn" type="button">
+          ✓ Section 1 Complete
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 2 ========== -->
+    <section id="section2">
+      <h2>Section 2 – Custom Dropdown Variants</h2>
+
+      <div class="dropdowns-grid">
+        <!-- 2.1 Simple custom dropdown -->
+        <div class="dropdown-wrapper">
+          <label>Simple custom dropdown</label>
+          <div class="custom-dropdown" data-type="simple">
+            <div class="dropdown-display">
+              <span class="value-text placeholder">Select an option</span>
+              <span class="dropdown-arrow">▼</span>
+            </div>
+            <div class="dropdown-options">
+              <ul>
+                <li data-value="alpha">Alpha</li>
+                <li data-value="beta">Beta</li>
+                <li data-value="gamma">Gamma</li>
+                <li data-value="delta">Delta</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 Custom dropdown with search inside -->
+        <div class="dropdown-wrapper">
+          <label>Dropdown with search as first option</label>
+          <div class="custom-dropdown" data-type="search-inside">
+            <div class="dropdown-display">
+              <span class="value-text placeholder">Choose framework</span>
+              <span class="dropdown-arrow">▼</span>
+            </div>
+            <div class="dropdown-options">
+              <input
+                type="text"
+                class="dropdown-search-input"
+                placeholder="Search..."
+              />
+              <ul>
+                <li data-value="react">React</li>
+                <li data-value="vue">Vue</li>
+                <li data-value="angular">Angular</li>
+                <li data-value="svelte">Svelte</li>
+                <li data-value="solid">Solid</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.3 Search-as-trigger dropdown -->
+        <div class="dropdown-wrapper">
+          <label>Searchable dropdown (input is the trigger)</label>
+          <div class="custom-dropdown" data-type="search-trigger">
+            <input
+              type="text"
+              class="dropdown-search-inline"
+              placeholder="Search a programming language..."
+              readonly
+            />
+            <div class="dropdown-options">
+              <input
+                type="text"
+                class="dropdown-search-input"
+                placeholder="Type to filter..."
+              />
+              <ul>
+                <li data-value="python">Python</li>
+                <li data-value="javascript">JavaScript</li>
+                <li data-value="typescript">TypeScript</li>
+                <li data-value="go">Go</li>
+                <li data-value="rust">Rust</li>
+                <li data-value="java">Java</li>
+                <li data-value="csharp">C#</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.4 Dependent simple dropdowns -->
+        <div class="dropdown-wrapper">
+          <label>Dependent dropdowns</label>
+          <div class="dependent-dropdowns">
+            <select id="dep-main">
+              <option value="">Select category</option>
+              <option value="frontend">Frontend</option>
+              <option value="backend">Backend</option>
+            </select>
+
+            <select id="dep-sub" class="hidden">
+              <option value="">Select sub-category</option>
+              <!-- options will be filtered/shown by JS -->
+              <option data-parent="frontend">React</option>
+              <option data-parent="frontend">Vue</option>
+              <option data-parent="frontend">Svelte</option>
+              <option data-parent="backend">Node.js</option>
+              <option data-parent="backend">Django</option>
+              <option data-parent="backend">Spring Boot</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 3 ========== -->
+    <section id="section3">
+      <h2>Section 3 – Multi-Page (No Reload)</h2>
+
+      <div class="multi-page-container">
+        <div class="page active" data-page="1">
+          <div class="page-header">Page 1: Basic Details</div>
+          <div class="page-body">
+            <div class="form-grid">
+              <div class="form-control">
+                <label for="mp-name">Name</label>
+                <input id="mp-name" type="text" placeholder="Name" />
+              </div>
+              <div class="form-control">
+                <label for="mp-role">Role</label>
+                <input
+                  id="mp-role"
+                  type="text"
+                  placeholder="e.g. Software Engineer"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page" data-page="2">
+          <div class="page-header">Page 2: Contact Info</div>
+          <div class="page-body">
+            <div class="form-grid">
+              <div class="form-control">
+                <label for="mp-email">Email</label>
+                <input id="mp-email" type="email" placeholder="Email" />
+              </div>
+              <div class="form-control">
+                <label for="mp-phone">Phone</label>
+                <input id="mp-phone" type="text" placeholder="Phone number" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page" data-page="3">
+          <div class="page-header">Page 3: Summary</div>
+          <div class="page-body">
+            <div class="form-grid">
+              <div class="form-control" style="grid-column: 1 / -1">
+                <label for="mp-summary">Summary</label>
+                <textarea
+                  id="mp-summary"
+                  placeholder="Write a brief summary..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-controls">
+          <button id="prevPageBtn" type="button">← Previous</button>
+          <span class="page-indicator" id="pageIndicator">Page 1 of 3</span>
+          <button id="nextPageBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 4 ========== -->
+    <section id="section4">
+      <h2>Section 4 – Cards with Identical Fields</h2>
+
+      <div class="cards-container">
+        <div class="card">
+          <div class="card-title">Card 1</div>
+          <div class="card-field">
+            <label>Field A</label>
+            <input type="text" placeholder="Value" />
+          </div>
+          <div class="card-field">
+            <label>Field B</label>
+            <input type="text" placeholder="Value" />
+          </div>
+          <div class="card-field">
+            <label>Field C</label>
+            <input type="text" placeholder="Value" />
+          </div>
+          <div class="card-field">
+            <label>Field D</label>
+            <input type="text" placeholder="Value" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Card 2</div>
+          <div class="card-field">
+            <label>Field A</label>
+            <input type="text" placeholder="Value" />
+          </div>
+          <div class="card-field">
+            <label>Field B</label>
+            <input type="text" placeholder="Value" />
+          </div>
+          <div class="card-field">
+            <label>Field C</label>
+            <input type="text" placeholder="Value" />
+          </div>
+          <div class="card-field">
+            <label>Field D</label>
+            <input type="text" placeholder="Value" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Card 3</div>
+          <div class="card-field">
+            <label>Field A</label>
+            <input type="text" placeholder="Value" />
+          </div>
+          <div class="card-field">
+            <label>Field B</label>
+            <input type="text" placeholder="Value" />
+          </div>
+          <div class="card-field">
+            <label>Field C</label>
+            <input type="text" placeholder="Value" />
+          </div>
+          <div class="card-field">
+            <label>Field D</label>
+            <input type="text" placeholder="Value" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- ======= IELTS BAND SCORE SECTION ======= -->
+<section id="ielts-section">
+  <h2>IELTS Band Scores</h2>
+
+  <table class="ielts-table">
+    <thead>
+      <tr>
+        <th> </th>
+        <th>Less than 4.0</th>
+        <th>4</th>
+        <th>4.5</th>
+        <th>5</th>
+        <th>5.5</th>
+        <th>6</th>
+        <th>6.5</th>
+        <th>7</th>
+        <th>7.5</th>
+        <th>8</th>
+        <th>8.5</th>
+        <th>9</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Listening</td>
+        <!-- Each column gets a radio -->
+      </tr>
+      <tr>
+        <td>Reading</td>
+      </tr>
+      <tr>
+        <td>Writing</td>
+      </tr>
+      <tr>
+        <td>Speaking</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======= DYNAMIC ROW ADD SECTION ======= -->
+<section id="dynamic-form-section">
+  <h2>Fill Details (Add New Rows)</h2>
+
+  <table class="dynamic-table" id="dynamicTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>City</th>
+        <th>Remove</th>
+      </tr>
+    </thead>
+
+    <tbody id="dynamicTableBody">
+      <!-- JS will generate first row -->
+    </tbody>
+  </table>
+
+  <button id="addRowBtn" type="button">+ Add New Row</button>
+</section>
+
+  </div>
+  <script>
+    // ---------- Section 1: just a sample handler ----------
+    document
+      .getElementById("section1-complete-btn")
+      .addEventListener("click", () => {
+        alert("Section 1 marked as complete!");
+      });
+
+    // ---------- Section 2: Custom dropdown logic ----------
+
+    const closeAllDropdowns = () => {
+      document
+        .querySelectorAll(".dropdown-options")
+        .forEach((opt) => opt.classList.remove("open"));
+    };
+
+    document.addEventListener("click", (e) => {
+      const isDropdownClick = e.target.closest(".custom-dropdown");
+      if (!isDropdownClick) {
+        closeAllDropdowns();
+      }
+    });
+
+    // Simple and search-inside dropdowns
+    document.querySelectorAll(".custom-dropdown").forEach((dropdown) => {
+      const type = dropdown.dataset.type;
+
+      if (type === "simple" || type === "search-inside") {
+        const display = dropdown.querySelector(".dropdown-display");
+        const optionsContainer = dropdown.querySelector(".dropdown-options");
+        const valueText = dropdown.querySelector(".value-text");
+
+        display.addEventListener("click", () => {
+          const currentlyOpen = optionsContainer.classList.contains("open");
+          closeAllDropdowns();
+          if (!currentlyOpen) optionsContainer.classList.add("open");
+        });
+
+        optionsContainer
+          .querySelectorAll("ul li")
+          .forEach((optionEl) => {
+            optionEl.addEventListener("click", () => {
+              valueText.textContent = optionEl.textContent;
+              valueText.classList.remove("placeholder");
+              optionsContainer.classList.remove("open");
+            });
+          });
+
+        // Search-inside: filter on input
+        const searchInput = optionsContainer.querySelector(
+          ".dropdown-search-input"
+        );
+        if (searchInput) {
+          searchInput.addEventListener("input", (e) => {
+            const term = e.target.value.toLowerCase();
+            optionsContainer.querySelectorAll("ul li").forEach((li) => {
+              const text = li.textContent.toLowerCase();
+              li.style.display = text.includes(term) ? "block" : "none";
+            });
+          });
+        }
+      }
+
+      if (type === "search-trigger") {
+        const triggerInput = dropdown.querySelector(".dropdown-search-inline");
+        const optionsContainer = dropdown.querySelector(".dropdown-options");
+        const internalSearch = optionsContainer.querySelector(
+          ".dropdown-search-input"
+        );
+
+        const openDropdown = () => {
+          closeAllDropdowns();
+          optionsContainer.classList.add("open");
+          internalSearch.value = "";
+          filterSearchOptions("", optionsContainer);
+          internalSearch.focus();
+        };
+
+        triggerInput.addEventListener("click", openDropdown);
+
+        internalSearch.addEventListener("input", (e) => {
+          filterSearchOptions(e.target.value, optionsContainer);
+        });
+
+        optionsContainer
+          .querySelectorAll("ul li")
+          .forEach((li) => {
+            li.addEventListener("click", () => {
+              triggerInput.value = li.textContent;
+              optionsContainer.classList.remove("open");
+            });
+          });
+      }
+    });
+
+    function filterSearchOptions(term, optionsContainer) {
+      const lowerTerm = term.toLowerCase();
+      optionsContainer.querySelectorAll("ul li").forEach((li) => {
+        const text = li.textContent.toLowerCase();
+        li.style.display = text.includes(lowerTerm) ? "block" : "none";
+      });
+    }
+
+    // Dependent dropdowns
+    const depMain = document.getElementById("dep-main");
+    const depSub = document.getElementById("dep-sub");
+    const depSubOptions = Array.from(depSub.options).filter(
+      (o) => o.value !== ""
+    );
+
+    depMain.addEventListener("change", (e) => {
+      const val = e.target.value;
+      if (!val) {
+        depSub.classList.add("hidden");
+        depSub.value = "";
+        return;
+      }
+
+      depSub.classList.remove("hidden");
+      depSub.value = "";
+      depSubOptions.forEach((opt) => {
+        const parent = opt.dataset.parent;
+        opt.hidden = parent !== val;
+      });
+    });
+
+    // ---------- Section 3: Multi-page logic ----------
+    const pages = Array.from(
+      document.querySelectorAll("#section3 .page")
+    ).sort((a, b) => a.dataset.page - b.dataset.page);
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const pageIndicator = document.getElementById("pageIndicator");
+    const totalPages = pages.length;
+    let currentPage = 1;
+
+    function showPage(pageNumber) {
+      currentPage = pageNumber;
+      pages.forEach((pageEl) => {
+        pageEl.classList.toggle(
+          "active",
+          Number(pageEl.dataset.page) === currentPage
+        );
+      });
+
+      prevPageBtn.disabled = currentPage === 1;
+      nextPageBtn.disabled = currentPage === totalPages;
+      pageIndicator.textContent = `Page ${currentPage} of ${totalPages}`;
+    }
+
+    prevPageBtn.addEventListener("click", () => {
+      if (currentPage > 1) showPage(currentPage - 1);
+    });
+
+    nextPageBtn.addEventListener("click", () => {
+      if (currentPage < totalPages) showPage(currentPage + 1);
+    });
+
+    showPage(1);
+// ===== IELTS TABLE AUTO COLUMN GENERATION =====
+(function () {
+  const bands = [
+    "lt4", "4", "4.5", "5", "5.5",
+    "6", "6.5", "7", "7.5", "8", "8.5", "9",
+  ];
+
+  const rows = ["Listening", "Reading", "Writing", "Speaking"];
+
+  const tableBody = document.querySelector(".ielts-table tbody");
+  tableBody.innerHTML = ""; // reset
+
+  rows.forEach((row) => {
+    const tr = document.createElement("tr");
+
+    // first column label
+    const labelTd = document.createElement("td");
+    labelTd.textContent = row;
+    tr.appendChild(labelTd);
+
+    // radio buttons per score
+    bands.forEach((b) => {
+      const td = document.createElement("td");
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = `ielts_${row.toLowerCase()}`;
+      radio.value = b;
+      radio.className = "ielts-radio";
+      td.appendChild(radio);
+      tr.appendChild(td);
+    });
+
+    tableBody.appendChild(tr);
+  });
+})();
+
+// ======= DYNAMIC FORM ROWS =======
+const tableBody = document.getElementById("dynamicTableBody");
+const addRowBtn = document.getElementById("addRowBtn");
+
+function createRow() {
+  const tr = document.createElement("tr");
+
+  tr.innerHTML = `
+    <td><input type="text" placeholder="Name"></td>
+    <td><input type="number" placeholder="Age"></td>
+    <td><input type="text" placeholder="City"></td>
+    <td><button class="remove-btn" type="button">X</button></td>
+  `;
+
+  // remove row event
+  tr.querySelector(".remove-btn").addEventListener("click", () => {
+    tr.remove();
+  });
+
+  tableBody.appendChild(tr);
+}
+
+addRowBtn.addEventListener("click", createRow);
+
+// create first default row
+createRow();
+
+  </script>
+</body>
+</html>
